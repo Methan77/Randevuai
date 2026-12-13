@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101d42" />
+  <title>RANDEVU AI — Appointment Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#101d42;--blue:#4778f5;--sky:#eaf1ff;--ink:#17213b;--muted:#7d879d;--line:#e8ecf4;--bg:#f7f9fd;--white:#fff;--green:#20a779;--shadow:0 18px 50px rgba(25,48,100,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 26px}
+    header{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.7px;color:var(--navy)}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#5d8bff,#315be0);display:grid;place-items:center;color:white;box-shadow:0 7px 18px #4778f544}.logo svg{width:22px}.navlinks{display:flex;gap:30px;color:#65708a;font-size:14px}.navlinks a{text-decoration:none;color:inherit}.navright{display:flex;align-items:center;gap:12px}.login{border:0;background:transparent;color:var(--navy);font-weight:700;padding:11px 14px}.primary{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:12px 19px;box-shadow:0 8px 18px #4778f533;transition:.2s}.primary:hover{transform:translateY(-2px);background:#3567ed}.outline{border:1px solid #dce4f4;background:#fff;color:var(--navy);border-radius:11px;padding:11px 15px;font-weight:700}
+    .hero{padding:70px 0 54px;background:radial-gradient(ellipse at 80% 10%,#e8efff 0,transparent 38%),linear-gradient(180deg,#fff 0%,#f7f9fd 100%)}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:58px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#edf3ff;color:#3869e9;padding:8px 12px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.4px}.eyebrow span{width:7px;height:7px;border-radius:50%;background:#4778f5}.hero h1{font:800 clamp(38px,5vw,58px)/1.12 Manrope,sans-serif;letter-spacing:-2.5px;color:var(--navy);margin:21px 0 17px}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{font-size:16px;line-height:1.8;color:#74809a;max-width:510px;margin:0 0 25px}.trust{display:flex;align-items:center;gap:18px;margin-top:25px;color:#8b95a9;font-size:12px}.trust b{color:#52617e}.hero-art{position:relative;min-height:380px;display:grid;place-items:center}.orb{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(145deg,#e7efff,#dce7ff);right:30px;top:15px}.float-card{position:absolute;background:#fff;border:1px solid #edf0f7;border-radius:18px;padding:16px;box-shadow:var(--shadow)}.float-card.one{width:270px;top:65px;left:15px;z-index:2}.float-card.two{width:235px;right:0;bottom:55px;z-index:3}.float-card.three{width:190px;right:5px;top:20px;z-index:2}.minihead{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800}.avatar{width:36px;height:36px;border-radius:12px;background:#eaf1ff;display:grid;place-items:center;color:#4778f5;font-size:17px}.muted{color:#8c96aa;font-size:11px}.slot{display:inline-block;background:#eef3ff;color:#3d6ce7;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:700;margin:6px 4px 0 0}.tick{color:var(--green);font-size:12px;font-weight:700}.stars{color:#f5ad36;font-size:12px}
+    .section{padding:60px 0}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font:800 29px Manrope,sans-serif;color:var(--navy);letter-spacing:-1px;margin:0 0 9px}.section-head p{color:var(--muted);margin:0;font-size:14px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}.category{border:1px solid var(--line);background:#fff;border-radius:16px;padding:19px 10px;text-align:center;transition:.2s}.category:hover{border-color:#b9cbff;transform:translateY(-3px);box-shadow:var(--shadow)}.cat-icon{width:45px;height:45px;margin:0 auto 10px;border-radius:14px;background:#eff4ff;display:grid;place-items:center;font-size:21px}.category b{font-size:12px;color:#35415e}
+    .assistant-section{padding:55px 0 70px;background:#101d42;position:relative;overflow:hidden}.assistant-section:before{content:'';position:absolute;width:450px;height:450px;border:1px solid #ffffff12;border-radius:50%;right:-100px;top:-200px}.assistant-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:55px;align-items:center;position:relative}.assistant-copy .eyebrow{background:#26385f;color:#a9c1ff}.assistant-copy h2{font:800 34px/1.2 Manrope,sans-serif;color:#fff;letter-spacing:-1.3px;margin:20px 0 14px}.assistant-copy p{color:#b3bfd8;line-height:1.8;font-size:14px}.feature-line{display:flex;gap:10px;align-items:center;color:#d7e0f3;font-size:13px;margin-top:15px}.feature-line span{color:#7ea2ff}.chatbox{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 25px 70px #07112d66}.chat-top{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.chat-title{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:14px}.online{font-size:11px;color:var(--green);font-weight:700}.chat-body{height:285px;overflow:auto;padding:20px;background:#fbfcff}.msg{max-width:84%;padding:12px 14px;border-radius:14px;margin:0 0 12px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bot{background:#fff;border:1px solid #edf0f6;color:#46516a;border-top-left-radius:4px}.user{background:#4778f5;color:#fff;margin-left:auto;border-top-right-radius:4px}.chat-input{padding:14px;display:flex;gap:9px;border-top:1px solid var(--line)}.chat-input input{flex:1;border:1px solid #e6eaf2;border-radius:11px;padding:12px 13px;outline:none;font-size:13px}.chat-input input:focus{border-color:#9bb5ff}.send{width:44px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-size:18px}.hint{font-size:10px;color:#9aa3b5;padding:0 16px 13px}
+    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.how-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px}.step{width:37px;height:37px;border-radius:12px;background:#edf3ff;color:#4778f5;display:grid;place-items:center;font-weight:800;margin-bottom:16px}.how-card h3{font:700 16px Manrope;color:var(--navy);margin:0 0 8px}.how-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}.results{display:none;padding:34px 0 55px}.results.show{display:block}.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.results-head h2{font:800 24px Manrope;color:var(--navy);margin:0}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.business{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.business h3{margin:0 0 5px;color:var(--navy);font-size:15px}.business .address{font-size:11px;color:#8b95a8;margin-bottom:12px}.business .meta{display:flex;gap:12px;font-size:11px;color:#66728b;margin:10px 0}.business .times{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.business .times button{border:1px solid #dce6ff;background:#f5f8ff;color:#416fe9;border-radius:7px;padding:7px 9px;font-size:11px}.business .times button.selected{background:#4778f5;color:white}.business .book{width:100%;margin-top:8px}.demo-note{font-size:11px;color:#9a6b20;background:#fff8e8;border:1px solid #f6e6c1;padding:10px 12px;border-radius:10px;margin-bottom:16px}
+    footer{background:#fff;border-top:1px solid var(--line);padding:25px 0;color:#929bad;font-size:12px}.foot{display:flex;justify-content:space-between;align-items:center}.modal{position:fixed;inset:0;background:#101d4277;display:none;place-items:center;padding:20px;z-index:30}.modal.show{display:grid}.modal-card{background:#fff;width:min(440px,100%);border-radius:19px;padding:25px;box-shadow:var(--shadow)}.modal-card h3{font:800 21px Manrope;color:var(--navy);margin:0 0 8px}.modal-card p{font-size:13px;line-height:1.65;color:#78839a}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions button{flex:1}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#14244b;color:white;padding:12px 18px;border-radius:11px;font-size:13px;transition:.25s;z-index:40}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.navlinks{display:none}.hero-grid,.assistant-grid{grid-template-columns:1fr;gap:25px}.hero{padding-top:48px}.hero-art{min-height:330px}.orb{right:20%;width:280px;height:280px}.float-card.one{left:5%}.float-card.two{right:5%}.categories{grid-template-columns:repeat(3,1fr)}.assistant-grid{gap:30px}.result-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.wrap{padding:0 17px}header{height:70px}.brand{font-size:16px}.navright{gap:2px}.login{padding:8px}.navright .primary{padding:10px 12px;font-size:12px}.hero h1{font-size:39px}.hero-art{min-height:290px}.orb{width:235px;height:235px;right:12%}.float-card.one{width:220px;left:0;top:45px}.float-card.two{width:205px;right:0;bottom:25px}.float-card.three{width:160px;right:0;top:0}.categories{grid-template-columns:repeat(2,1fr)}.how-grid,.result-grid{grid-template-columns:1fr}.section{padding:45px 0}.assistant-copy h2{font-size:29px}.chat-body{height:300px}.foot{gap:10px;flex-direction:column;align-items:flex-start}}
+  
+    .category:focus-visible,.reset:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8bb0ff;outline-offset:3px}.category{cursor:pointer}.reset{border:0;background:transparent;color:#3869e9;text-decoration:underline;padding:3px 5px;font-size:11px}.msg{white-space:pre-wrap;overflow-wrap:anywhere}.online{max-width:48%;text-align:right}.hint{line-height:1.5}.send:disabled{opacity:.6;cursor:wait}section[id]{scroll-margin-top:90px}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" style="text-decoration:none"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="m9 15 2 2 4-4"/></svg></span>RANDEVU AI</a>
+  <nav class="navlinks"><a href="#categories">Categories</a><a href="#how-it-works">How it works</a><a href="#assistant">AI Assistant</a></nav>
+  <div class="navright"><button class="login" onclick="document.querySelector('#how-it-works').scrollIntoView({behavior:'smooth'})">About</button><button class="primary" onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">Get started</button></div>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid"><div>
+  <div class="eyebrow"><span></span> AI APPOINTMENT ASSISTANT</div>
+  <h1>Plan your appointments<br><em>with AI.</em></h1>
+  <p>Tell us what you need, when and where.</p>
+  <button class="primary" onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">Start planning <span>→</span></button>
+  
+</div><div class="hero-art"><div class="orb"></div>
+  <div class="float-card one"><div class="minihead"><div class="avatar">✦</div><div>RANDEVU AI <div class="muted">AI Assistant</div></div></div><p style="font-size:12px;color:#59657d;line-height:1.6;margin:14px 0 8px">“I need a dentist tomorrow after 3 PM.”</p><div class="slot">Request understood ✓</div></div>
+  <div class="float-card three"><div class="minihead"><div class="avatar" style="background:#e9f8f2;color:#20a779">✓</div><div>Preferences<div class="muted">Date and location</div></div></div></div>
+  <div class="float-card two"><div class="minihead"><div class="avatar">🦷</div><div>Dental appointment<div class="muted">Sample request</div></div></div><div class="tick" style="margin-top:8px">● Preferred time: after 3 PM</div></div>
+</div></div></section>
+<section class="section" id="categories"><div class="wrap"><div class="section-head"><h2>Service Categories</h2></div><div class="categories">
+  <div class="category"><div class="cat-icon">🧠</div><b>Psychologist</b></div><div class="category"><div class="cat-icon">🩺</div><b>Doctor</b></div><div class="category"><div class="cat-icon">🦷</div><b>Dentist</b></div><div class="category"><div class="cat-icon">💈</div><b>Barber</b></div><div class="category"><div class="cat-icon">💇</div><b>Hair Salon</b></div><div class="category"><div class="cat-icon">✨</div><b>Beauty Salon</b></div><div class="category"><div class="cat-icon">🧖</div><b>Massage & Spa</b></div><div class="category"><div class="cat-icon">🚗</div><b>Auto Service</b></div><div class="category"><div class="cat-icon">🐾</div><b>Veterinarian</b></div><div class="category"><div class="cat-icon">🏋️</div><b>Sports & Fitness</b></div><div class="category"><div class="cat-icon">🧰</div><b>Other Services</b></div><div class="category"><div class="cat-icon">＋</div><b>More</b></div>
+</div></div></section>
+<section class="assistant-section" id="assistant"><div class="wrap assistant-grid"><div class="assistant-copy"><div class="eyebrow"><span></span> AI ASSISTANT</div><h2>Plan an appointment</h2><p>Enter a service, location and preferred time.</p></div>
+<div class="chatbox"><div class="chat-top"><div class="chat-title"><div class="logo" style="width:32px;height:32px;border-radius:10px">✦</div><div>RANDEVU AI <div class="muted" style="font-weight:400">Appointment assistant</div></div></div><div class="online" id="aiStatus" role="status">● Connecting…</div></div>
+<div class="chat-body" id="chatBody" role="log" aria-live="polite"><div class="msg bot">Hi! What appointment would you like to plan?</div></div>
+<div class="chat-input"><input id="chatInput" maxlength="2000" aria-label="Appointment message" placeholder="e.g. A barber appointment on Friday" onkeydown="if(event.key==='Enter')sendMessage()"><button class="send" onclick="sendMessage()" aria-label="Send">➤</button></div><div class="hint">Gemini-powered · Planning only · No sensitive data <button class="reset" type="button" onclick="resetChat()">Clear chat</button></div></div>
+</div></section>
+
+<section class="section" id="how-it-works"><div class="wrap"><div class="section-head"><h2>How It Works</h2></div><div class="how-grid"><div class="how-card"><div class="step">01</div><h3>Describe your request</h3><p>Choose a service, date and location.</p></div><div class="how-card"><div class="step">02</div><h3>Set your preferences</h3><p>Refine your request with the AI assistant.</p></div><div class="how-card"><div class="step">03</div><h3>Review your plan</h3><p>Review the details before contacting a provider.</p></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><div class="brand" style="font-size:15px"><span class="logo" style="width:30px;height:30px;border-radius:10px">✦</span>RANDEVU AI</div><div>© 2026 RANDEVU AI</div><div>Appointment planning prototype</div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+  let conversation = [];
+  let busy = false;
+  const greeting = 'Hi! What appointment would you like to plan?';
+  const chatBody = document.getElementById('chatBody');
+  const input = document.getElementById('chatInput');
+  const send = document.querySelector('.send');
+  const aiStatus = document.getElementById('aiStatus');
+  const status = (message, color) => { aiStatus.textContent = '● ' + message; aiStatus.style.color = color; };
+  function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+  function addMessage(text,type){const div=document.createElement('div');div.className='msg '+type;div.textContent=text;chatBody.appendChild(div);chatBody.scrollTop=chatBody.scrollHeight;return div;}
+  function resetChat(){if(busy){toast('Please wait for the reply.');return;}conversation=[];chatBody.replaceChildren();addMessage(greeting,'bot');input.value='';}
+  function chooseCategory(category){document.querySelector('#assistant').scrollIntoView({behavior:'smooth'});input.value='I would like to plan an appointment for '+category+'.';input.focus({preventScroll:true});}
+  for(const category of document.querySelectorAll('.category')){
+    category.tabIndex=0;category.setAttribute('role','button');
+    const choose=()=>chooseCategory(category.querySelector('b').textContent);
+    category.addEventListener('click',choose);category.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
+  }
+  async function checkHealth(){
+    try{
+      const response=await fetch('/api/health',{cache:'no-store',signal:AbortSignal.timeout(60000)});
+      if(!response.ok)throw new Error();
+      const health=await response.json();
+      if(health.ai==='connected')status('AI connected','#20a779');
+      else if(health.ai==='configured')status('AI ready','#4778f5');
+      else if(health.ai==='error')status('AI unavailable','#b45309');
+      else status('AI not configured','#b45309');
+    }catch{status('AI offline','#b45309');}
+  }
+  async function sendMessage(){
+    const value=input.value.trim();
+    if(!value || busy)return;
+    addMessage(value,'user'); input.value=''; busy=true;
+    send.disabled=true; send.textContent='…';
+    const waiting=addMessage('Thinking…','bot');
+    try{
+      const response=await fetch('/api/chat',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:value,history:conversation}),signal:AbortSignal.timeout(90000)
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error || 'AI service unavailable.');
+      if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('No reply received.');
+      waiting.textContent=data.reply;
+      conversation.push({role:'user',text:value},{role:'model',text:data.reply});
+      conversation=conversation.slice(-12);status('AI connected','#20a779');
+    }catch(error){
+      waiting.textContent=error instanceof TypeError || error.name==='TimeoutError' || error.name==='AbortError' ? 'AI service unavailable. Please try again.' : error.message;
+      status('AI unavailable','#b45309');
+      if(!input.value)input.value=value;
+    }finally{
+      busy=false;send.disabled=false;send.textContent='➤';chatBody.scrollTop=chatBody.scrollHeight;input.focus({preventScroll:true});
+    }
+  }
+  checkHealth();
+</script>
+</body>
+</html>
