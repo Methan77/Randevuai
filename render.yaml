@@ -10,6 +10,8 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-4-hydrogen
+        value: gemini-2.5-flash
       - key: MAX_REQUESTS_PER_HOUR
         value: '60'
+      - key: MAX_BOOKINGS_PER_HOUR
+        value: '20'

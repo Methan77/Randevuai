@@ -21,6 +21,7 @@
     @media(max-width:560px){.wrap{padding:0 17px}header{height:70px}.brand{font-size:16px}.navright{gap:2px}.login{padding:8px}.navright .primary{padding:10px 12px;font-size:12px}.hero h1{font-size:39px}.hero-art{min-height:290px}.orb{width:235px;height:235px;right:12%}.float-card.one{width:220px;left:0;top:45px}.float-card.two{width:205px;right:0;bottom:25px}.float-card.three{width:160px;right:0;top:0}.categories{grid-template-columns:repeat(2,1fr)}.how-grid,.result-grid{grid-template-columns:1fr}.section{padding:45px 0}.assistant-copy h2{font-size:29px}.chat-body{height:300px}.foot{gap:10px;flex-direction:column;align-items:flex-start}}
   
     .category:focus-visible,.reset:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8bb0ff;outline-offset:3px}.category{cursor:pointer}.reset{border:0;background:transparent;color:#3869e9;text-decoration:underline;padding:3px 5px;font-size:11px}.msg{white-space:pre-wrap;overflow-wrap:anywhere}.online{max-width:48%;text-align:right}.hint{line-height:1.5}.send:disabled{opacity:.6;cursor:wait}section[id]{scroll-margin-top:90px}
+    .field{display:block;font-size:12px;font-weight:700;color:#4b5672;margin-top:12px}.field input{display:block;width:100%;margin-top:6px;border:1px solid #e0e6f2;border-radius:10px;padding:11px 12px;font-size:14px}.links{display:grid;gap:8px;margin-top:14px}.links a,.links button{display:block;text-align:center;text-decoration:none;border:1px solid #dce4f4;border-radius:10px;padding:10px;color:var(--navy);font-weight:700;font-size:13px;background:#fff}.links a.wa{background:#e9f8ef;border-color:#bfe9cf;color:#16794a}.business .tag{display:inline-block;font-size:10px;font-weight:800;color:#3869e9;background:#edf3ff;border-radius:6px;padding:3px 7px}.business.cancelled{opacity:.6}.business .status{font-size:11px;font-weight:800;color:var(--green)}.business.cancelled .status{color:#b45309}.chat-body .msg.notice{background:#fff8e8;border-color:#f6e6c1;color:#8a5a12;font-size:11px}
   </style>
 </head>
 <body>
@@ -47,12 +48,31 @@
 <section class="assistant-section" id="assistant"><div class="wrap assistant-grid"><div class="assistant-copy"><div class="eyebrow"><span></span> AI ASSISTANT</div><h2>Plan an appointment</h2><p>Enter a service, location and preferred time.</p></div>
 <div class="chatbox"><div class="chat-top"><div class="chat-title"><div class="logo" style="width:32px;height:32px;border-radius:10px">✦</div><div>RANDEVU AI <div class="muted" style="font-weight:400">Appointment assistant</div></div></div><div class="online" id="aiStatus" role="status">● Connecting…</div></div>
 <div class="chat-body" id="chatBody" role="log" aria-live="polite"><div class="msg bot">Hi! What appointment would you like to plan?</div></div>
-<div class="chat-input"><input id="chatInput" maxlength="2000" aria-label="Appointment message" placeholder="e.g. A barber appointment on Friday" onkeydown="if(event.key==='Enter')sendMessage()"><button class="send" onclick="sendMessage()" aria-label="Send">➤</button></div><div class="hint">Gemini-powered · Planning only · No sensitive data <button class="reset" type="button" onclick="resetChat()">Clear chat</button></div></div>
+<div class="chat-input"><input id="chatInput" maxlength="2000" aria-label="Appointment message" placeholder="e.g. A barber appointment on Friday" onkeydown="if(event.key==='Enter')sendMessage()"><button class="send" onclick="sendMessage()" aria-label="Send">➤</button></div><div class="hint">Gemini-powered · Real-time slots · Sample providers · No sensitive data <button class="reset" type="button" onclick="resetChat()">Clear chat</button></div></div>
 </div></section>
 
-<section class="section" id="how-it-works"><div class="wrap"><div class="section-head"><h2>How It Works</h2></div><div class="how-grid"><div class="how-card"><div class="step">01</div><h3>Describe your request</h3><p>Choose a service, date and location.</p></div><div class="how-card"><div class="step">02</div><h3>Set your preferences</h3><p>Refine your request with the AI assistant.</p></div><div class="how-card"><div class="step">03</div><h3>Review your plan</h3><p>Review the details before contacting a provider.</p></div></div></div></section>
+<section class="results" id="results" aria-live="polite"><div class="wrap">
+  <div class="results-head"><h2 id="resultsTitle">Available appointments</h2><button class="outline" type="button" onclick="hideResults()">Close</button></div>
+  <div class="demo-note">Sample providers (demo data). Times shown are live availability in this app; bookings are stored here, not sent to a real business.</div>
+  <div class="result-grid" id="resultGrid"></div>
+</div></section>
+<section class="section" id="my-bookings" hidden><div class="wrap"><div class="section-head"><h2>My Bookings</h2><p>Saved on this device</p></div><div class="result-grid" id="bookingList"></div></div></section>
+
+<section class="section" id="how-it-works"><div class="wrap"><div class="section-head"><h2>How It Works</h2></div><div class="how-grid"><div class="how-card"><div class="step">01</div><h3>Describe your request</h3><p>Choose a service, date and location.</p></div><div class="how-card"><div class="step">02</div><h3>Set your preferences</h3><p>Refine your request with the AI assistant.</p></div><div class="how-card"><div class="step">03</div><h3>Pick a time and book</h3><p>Choose a free slot, confirm, and add it to Google Calendar or share it on WhatsApp.</p></div></div></div></section>
 </main>
 <footer><div class="wrap foot"><div class="brand" style="font-size:15px"><span class="logo" style="width:30px;height:30px;border-radius:10px">✦</span>RANDEVU AI</div><div>© 2026 RANDEVU AI</div><div>Appointment planning prototype</div></div></footer>
+<div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookTitle"><form class="modal-card" id="bookForm">
+  <h3 id="bookTitle">Confirm appointment</h3><p id="bookDetails"></p>
+  <label class="field">Your name<input id="bookName" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Ayşe Yılmaz"></label>
+  <label class="field">Note (optional)<input id="bookNote" maxlength="300" placeholder="Anything the provider should know"></label>
+  <p class="muted">Don't enter health, ID or payment details.</p>
+  <div class="modal-actions"><button type="button" class="outline" onclick="closeModal('bookModal')">Cancel</button><button class="primary" id="bookSubmit">Book now</button></div>
+</form></div>
+<div class="modal" id="doneModal" role="dialog" aria-modal="true" aria-labelledby="doneTitle"><div class="modal-card">
+  <h3 id="doneTitle">Appointment booked ✓</h3><p id="doneDetails"></p>
+  <div class="links" id="doneLinks"></div>
+  <div class="modal-actions"><button type="button" class="primary" onclick="closeModal('doneModal')">Done</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
   let conversation = [];
@@ -80,7 +100,7 @@
       if(health.ai==='connected')status('AI connected','#20a779');
       else if(health.ai==='configured')status('AI ready','#4778f5');
       else if(health.ai==='error')status('AI unavailable','#b45309');
-      else status('AI not configured','#b45309');
+      else status('Basic assistant','#b45309');
     }catch{status('AI offline','#b45309');}
   }
   async function sendMessage(){
@@ -99,7 +119,11 @@
       if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('No reply received.');
       waiting.textContent=data.reply;
       conversation.push({role:'user',text:value},{role:'model',text:data.reply});
-      conversation=conversation.slice(-12);status('AI connected','#20a779');
+      conversation=conversation.slice(-12);
+      if(data.mode==='ai')status('AI connected','#20a779');else status('Basic assistant','#b45309');
+      if(data.notice)addMessage(data.notice,'bot notice');
+      if(Array.isArray(data.options)&&data.options.length)renderOptions(data.options);
+      if(data.booking&&data.cancelToken){saveBooking(data.booking,data.cancelToken);showDone(data.booking);}
     }catch(error){
       waiting.textContent=error instanceof TypeError || error.name==='TimeoutError' || error.name==='AbortError' ? 'AI service unavailable. Please try again.' : error.message;
       status('AI unavailable','#b45309');
@@ -108,7 +132,80 @@
       busy=false;send.disabled=false;send.textContent='➤';chatBody.scrollTop=chatBody.scrollHeight;input.focus({preventScroll:true});
     }
   }
-  checkHealth();
+  // ---------- availability cards & booking ----------
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
+  const niceDate=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  let pending=null;
+  function hideResults(){document.getElementById('results').classList.remove('show');}
+  function renderOptions(options){
+    const grid=document.getElementById('resultGrid');grid.replaceChildren();
+    document.getElementById('resultsTitle').textContent=`Available appointments (${options.length})`;
+    for(const o of options){
+      const card=el('div','business');
+      card.append(el('span','tag',o.categoryName),el('h3',null,o.name),el('div','address',`${o.district}, ${o.city} · ${o.duration} min`));
+      const meta=el('div','meta');meta.append(el('span','stars',`★ ${o.rating}`),el('span',null,`From ₺${o.priceFrom}`),el('span',null,niceDate(o.date)));card.append(meta);
+      const times=el('div','times');
+      for(const s of o.slots){const b=el('button',null,s);b.type='button';b.setAttribute('aria-label',`Book ${o.name} at ${s} on ${niceDate(o.date)}`);b.onclick=()=>openBooking(o,s);times.append(b);}
+      card.append(times);grid.append(card);
+    }
+    const section=document.getElementById('results');section.classList.add('show');
+    section.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function openModal(id){document.getElementById(id).classList.add('show');}
+  function closeModal(id){document.getElementById(id).classList.remove('show');}
+  function openBooking(o,time){
+    pending={businessId:o.id,date:o.date,time};
+    document.getElementById('bookDetails').textContent=`${o.name} (${o.district}, ${o.city}) · ${niceDate(o.date)} at ${time} · ${o.duration} min · from ₺${o.priceFrom}`;
+    openModal('bookModal');setTimeout(()=>document.getElementById('bookName').focus(),50);
+  }
+  document.getElementById('bookForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(!pending)return;
+    const btn=document.getElementById('bookSubmit');btn.disabled=true;btn.textContent='Booking…';
+    try{
+      const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...pending,customerName:document.getElementById('bookName').value,note:document.getElementById('bookNote').value})});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(data.error||'Booking failed.');
+      closeModal('bookModal');saveBooking(data.booking,data.cancelToken);showDone(data.booking);
+      addMessage(`Booked: ${data.booking.summary}`,'bot');
+      for(const b of document.querySelectorAll('#resultGrid .times button'))if(b.getAttribute('aria-label').includes(`at ${pending.time} on`)&&b.closest('.business').querySelector('h3').textContent===data.booking.businessName)b.remove();
+    }catch(err){toast(err.message);}
+    finally{btn.disabled=false;btn.textContent='Book now';}
+  });
+  function linkButtons(b){
+    const wrap=document.createDocumentFragment();
+    const g=el('a',null,'Add to Google Calendar');g.href=b.links.googleCalendar;g.target='_blank';g.rel='noopener';
+    const i=el('a',null,'Download .ics (Apple / Outlook)');i.href=b.links.ics;
+    const w=el('a','wa','Share on WhatsApp');w.href=b.links.whatsapp;w.target='_blank';w.rel='noopener';
+    wrap.append(g,i,w);return wrap;
+  }
+  function showDone(b){
+    document.getElementById('doneDetails').textContent=b.summary;
+    const links=document.getElementById('doneLinks');links.replaceChildren(linkButtons(b));openModal('doneModal');
+  }
+  const loadSaved=()=>{try{return JSON.parse(localStorage.getItem('randevuai.bookings')||'[]');}catch{return [];}};
+  function saveBooking(b,token){const list=loadSaved().filter(x=>x.id!==b.id);list.unshift({id:b.id,token});localStorage.setItem('randevuai.bookings',JSON.stringify(list.slice(0,20)));renderBookings();}
+  async function renderBookings(){
+    const saved=loadSaved();const section=document.getElementById('my-bookings');const list=document.getElementById('bookingList');
+    if(!saved.length){section.hidden=true;return;}
+    const rows=(await Promise.all(saved.map(s=>fetch('/api/bookings/'+s.id).then(r=>r.ok?r.json():null).catch(()=>null)))).map((d,i)=>d&&{...d.booking,token:saved[i].token}).filter(Boolean);
+    list.replaceChildren();section.hidden=!rows.length;
+    for(const b of rows){
+      const card=el('div','business'+(b.status==='cancelled'?' cancelled':''));
+      card.append(el('span','status',b.status==='cancelled'?'Cancelled':'Confirmed'),el('h3',null,b.businessName),el('div','address',`${b.district}, ${b.city} · ${niceDate(b.date)} ${b.time} · Ref ${b.id.slice(0,8).toUpperCase()}`));
+      if(b.status!=='cancelled'){
+        const links=el('div','links');links.append(linkButtons(b));
+        const c=el('button',null,'Cancel booking');c.type='button';c.onclick=async()=>{
+          if(!confirm('Cancel this appointment?'))return;
+          const r=await fetch(`/api/bookings/${b.id}/cancel`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:b.token})});
+          toast(r.ok?'Appointment cancelled.':'Could not cancel.');renderBookings();
+        };links.append(c);card.append(links);
+      }
+      list.append(card);
+    }
+  }
+  for(const m of document.querySelectorAll('.modal'))m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of document.querySelectorAll('.modal.show'))m.classList.remove('show');});
+  checkHealth();renderBookings();
 </script>
 </body>
 </html>
